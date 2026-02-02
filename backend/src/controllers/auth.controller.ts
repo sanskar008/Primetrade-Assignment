@@ -1,7 +1,7 @@
-import { Response, NextFunction } from 'express';
-import { AuthRequest } from '../middlewares/auth.middleware';
-import { AuthService } from '../services/auth.service';
-import { RegisterInput, LoginInput } from '../validators/auth.validator';
+import { Response, NextFunction } from "express";
+import { AuthRequest } from "../middlewares/auth.middleware";
+import { AuthService } from "../services/auth.service";
+import { RegisterInput, LoginInput } from "../validators/auth.validator";
 
 const authService = new AuthService();
 
@@ -60,7 +60,7 @@ const authService = new AuthService();
 export const register = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const data: RegisterInput = req.body;
@@ -68,7 +68,7 @@ export const register = async (
 
     res.status(201).json({
       success: true,
-      message: 'User registered successfully',
+      message: "User registered successfully",
       data: result,
     });
   } catch (error) {
@@ -127,7 +127,7 @@ export const register = async (
 export const login = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const data: LoginInput = req.body;
@@ -135,7 +135,7 @@ export const login = async (
 
     res.status(200).json({
       success: true,
-      message: 'Login successful',
+      message: "Login successful",
       data: result,
     });
   } catch (error) {

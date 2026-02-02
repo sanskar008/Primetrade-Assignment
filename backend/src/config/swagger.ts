@@ -1,52 +1,53 @@
-import swaggerJsdoc from 'swagger-jsdoc';
+import swaggerJsdoc from "swagger-jsdoc";
 
 const options: swaggerJsdoc.Options = {
   definition: {
-    openapi: '3.0.0',
+    openapi: "3.0.0",
     info: {
-      title: 'PrimeTrade API Documentation',
-      version: '1.0.0',
-      description: 'Secure REST API with JWT authentication and Role-Based Access Control (RBAC)',
+      title: "PrimeTrade API Documentation",
+      version: "1.0.0",
+      description:
+        "Secure REST API with JWT authentication and Role-Based Access Control (RBAC)",
       contact: {
-        name: 'PrimeTrade Backend Team',
-        email: 'backend@primetrade.ai',
+        name: "PrimeTrade Backend Team",
+        email: "backend@primetrade.ai",
       },
     },
     servers: [
       {
-        url: 'http://localhost:5000',
-        description: 'Development server',
+        url: "http://localhost:5000",
+        description: "Development server",
       },
       {
-        url: 'https://api.primetrade.ai',
-        description: 'Production server',
+        url: "https://api.primetrade.ai",
+        description: "Production server",
       },
     ],
     components: {
       securitySchemes: {
         bearerAuth: {
-          type: 'http',
-          scheme: 'bearer',
-          bearerFormat: 'JWT',
-          description: 'Enter your JWT token',
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+          description: "Enter your JWT token",
         },
       },
       schemas: {
         Error: {
-          type: 'object',
+          type: "object",
           properties: {
             success: {
-              type: 'boolean',
+              type: "boolean",
               example: false,
             },
             message: {
-              type: 'string',
-              example: 'Error message',
+              type: "string",
+              example: "Error message",
             },
             errors: {
-              type: 'array',
+              type: "array",
               items: {
-                type: 'object',
+                type: "object",
               },
             },
           },
@@ -59,7 +60,7 @@ const options: swaggerJsdoc.Options = {
       },
     ],
   },
-  apis: ['./src/routes/*.ts', './src/models/*.ts'],
+  apis: ["./src/routes/*.ts", "./src/models/*.ts"],
 };
 
 export const swaggerSpec = swaggerJsdoc(options);

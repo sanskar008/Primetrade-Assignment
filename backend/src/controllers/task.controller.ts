@@ -1,7 +1,7 @@
-import { Response, NextFunction } from 'express';
-import { AuthRequest } from '../middlewares/auth.middleware';
-import { TaskService } from '../services/task.service';
-import { CreateTaskInput, UpdateTaskInput } from '../validators/task.validator';
+import { Response, NextFunction } from "express";
+import { AuthRequest } from "../middlewares/auth.middleware";
+import { TaskService } from "../services/task.service";
+import { CreateTaskInput, UpdateTaskInput } from "../validators/task.validator";
 
 const taskService = new TaskService();
 
@@ -48,7 +48,7 @@ const taskService = new TaskService();
 export const createTask = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const data: CreateTaskInput = req.body;
@@ -56,7 +56,7 @@ export const createTask = async (
 
     res.status(201).json({
       success: true,
-      message: 'Task created successfully',
+      message: "Task created successfully",
       data: task,
     });
   } catch (error) {
@@ -114,17 +114,22 @@ export const createTask = async (
 export const getTasks = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 10;
 
-    const result = await taskService.getTasks(req.user!.id, req.user!.role, page, limit);
+    const result = await taskService.getTasks(
+      req.user!.id,
+      req.user!.role,
+      page,
+      limit,
+    );
 
     res.status(200).json({
       success: true,
-      message: 'Tasks retrieved successfully',
+      message: "Tasks retrieved successfully",
       data: result,
     });
   } catch (error) {
@@ -166,15 +171,19 @@ export const getTasks = async (
 export const getTaskById = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const taskId = parseInt(req.params.id);
-    const task = await taskService.getTaskById(taskId, req.user!.id, req.user!.role);
+    const task = await taskService.getTaskById(
+      taskId,
+      req.user!.id,
+      req.user!.role,
+    );
 
     res.status(200).json({
       success: true,
-      message: 'Task retrieved successfully',
+      message: "Task retrieved successfully",
       data: task,
     });
   } catch (error) {
@@ -217,16 +226,21 @@ export const getTaskById = async (
 export const updateTask = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const taskId = parseInt(req.params.id);
     const data: UpdateTaskInput = req.body;
-    const task = await taskService.updateTask(taskId, req.user!.id, req.user!.role, data);
+    const task = await taskService.updateTask(
+      taskId,
+      req.user!.id,
+      req.user!.role,
+      data,
+    );
 
     res.status(200).json({
       success: true,
-      message: 'Task updated successfully',
+      message: "Task updated successfully",
       data: task,
     });
   } catch (error) {
@@ -255,7 +269,7 @@ export const updateTask = async (
 export const deleteTask = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const taskId = parseInt(req.params.id);
@@ -263,7 +277,7 @@ export const deleteTask = async (
 
     res.status(200).json({
       success: true,
-      message: 'Task deleted successfully',
+      message: "Task deleted successfully",
     });
   } catch (error) {
     next(error);

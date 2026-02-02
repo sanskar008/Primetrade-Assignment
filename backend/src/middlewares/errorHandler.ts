@@ -1,6 +1,6 @@
-import { Request, Response, NextFunction } from 'express';
-import { ZodError } from 'zod';
-import logger from '../utils/logger';
+import { Request, Response, NextFunction } from "express";
+import { ZodError } from "zod";
+import logger from "../utils/logger";
 
 export class AppError extends Error {
   statusCode: number;
@@ -18,10 +18,10 @@ export const errorHandler = (
   err: Error | AppError | ZodError,
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): void => {
   let statusCode = 500;
-  let message = 'Internal Server Error';
+  let message = "Internal Server Error";
   let errors: any = undefined;
 
   if (err instanceof AppError) {
@@ -29,17 +29,17 @@ export const errorHandler = (
     message = err.message;
   } else if (err instanceof ZodError) {
     statusCode = 400;
-    message = 'Validation Error';
+    message = "Validation Error";
     errors = err.errors.map((e) => ({
-      field: e.path.join('.'),
+      field: e.path.join("."),
       message: e.message,
     }));
-  } else if (err.name === 'SequelizeValidationError') {
+  } else if (err.name === "SequelizeValidationError") {
     statusCode = 400;
-    message = 'Validation Error';
-  } else if (err.name === 'SequelizeUniqueConstraintError') {
+    message = "Validation Error";
+  } else if (err.name === "SequelizeUniqueConstraintError") {
     statusCode = 409;
-    message = 'Resource already exists';
+    message = "Resource already exists";
   }
 
   logger.error(`[${statusCode}] ${message}`, {
@@ -53,7 +53,7 @@ export const errorHandler = (
     success: false,
     message,
     ...(errors && { errors }),
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    ...(process.env.NODE_ENV === "development" && { stack: err.stack }),
   });
 };
 

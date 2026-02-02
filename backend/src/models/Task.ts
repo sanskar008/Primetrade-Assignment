@@ -1,10 +1,10 @@
-import { DataTypes, Model, Optional } from 'sequelize';
-import sequelize from '../config/database';
-import User from './User';
+import { DataTypes, Model, Optional } from "sequelize";
+import sequelize from "../config/database";
+import User from "./User";
 
 export enum TaskStatus {
-  PENDING = 'pending',
-  COMPLETED = 'completed',
+  PENDING = "pending",
+  COMPLETED = "completed",
 }
 
 interface TaskAttributes {
@@ -17,7 +17,10 @@ interface TaskAttributes {
   updatedAt?: Date;
 }
 
-interface TaskCreationAttributes extends Optional<TaskAttributes, 'id' | 'status'> {}
+interface TaskCreationAttributes extends Optional<
+  TaskAttributes,
+  "id" | "status"
+> {}
 
 /**
  * @swagger
@@ -52,7 +55,10 @@ interface TaskCreationAttributes extends Optional<TaskAttributes, 'id' | 'status
  *           type: string
  *           format: date-time
  */
-class Task extends Model<TaskAttributes, TaskCreationAttributes> implements TaskAttributes {
+class Task
+  extends Model<TaskAttributes, TaskCreationAttributes>
+  implements TaskAttributes
+{
   public id!: number;
   public title!: string;
   public description!: string;
@@ -86,19 +92,19 @@ Task.init(
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: 'users',
-        key: 'id',
+        model: "users",
+        key: "id",
       },
     },
   },
   {
     sequelize,
-    tableName: 'tasks',
-  }
+    tableName: "tasks",
+  },
 );
 
 // Define associations
-User.hasMany(Task, { foreignKey: 'userId', as: 'tasks' });
-Task.belongsTo(User, { foreignKey: 'userId', as: 'user' });
+User.hasMany(Task, { foreignKey: "userId", as: "tasks" });
+Task.belongsTo(User, { foreignKey: "userId", as: "user" });
 
 export default Task;

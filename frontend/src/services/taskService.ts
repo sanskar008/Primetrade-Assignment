@@ -1,10 +1,10 @@
-import api from './api';
+import api from "./api";
 
 export interface Task {
   id: number;
   title: string;
   description: string;
-  status: 'pending' | 'completed';
+  status: "pending" | "completed";
   userId: number;
   createdAt: string;
   updatedAt: string;
@@ -13,13 +13,13 @@ export interface Task {
 export interface CreateTaskData {
   title: string;
   description: string;
-  status?: 'pending' | 'completed';
+  status?: "pending" | "completed";
 }
 
 export interface UpdateTaskData {
   title?: string;
   description?: string;
-  status?: 'pending' | 'completed';
+  status?: "pending" | "completed";
 }
 
 export interface TasksResponse {
@@ -41,7 +41,9 @@ export interface TaskResponse {
 
 export const taskService = {
   async getTasks(page: number = 1, limit: number = 10): Promise<TasksResponse> {
-    const response = await api.get<TasksResponse>(`/tasks?page=${page}&limit=${limit}`);
+    const response = await api.get<TasksResponse>(
+      `/tasks?page=${page}&limit=${limit}`,
+    );
     return response.data;
   },
 
@@ -51,7 +53,7 @@ export const taskService = {
   },
 
   async createTask(data: CreateTaskData): Promise<TaskResponse> {
-    const response = await api.post<TaskResponse>('/tasks', data);
+    const response = await api.post<TaskResponse>("/tasks", data);
     return response.data;
   },
 
